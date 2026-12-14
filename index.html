@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download TradeSphere · powered by Corpin</title>
+<style>
+  :root{--bg:#061234;--panel:#0d1f44;--line:#1c3b6e;--fg:#eaf1ff;--dim:#9db4da;--g:#1fbf6b;--g2:#15994f;--r:#ff5168;--acc:#3a7bff}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 12% -5%,rgba(31,143,85,.4),transparent 42%),radial-gradient(circle at 100% 30%,rgba(58,123,255,.32),transparent 44%),radial-gradient(circle at 40% 110%,rgba(179,18,42,.3),transparent 45%)}
+  .wrap{max-width:960px;margin:0 auto;padding:28px 18px 60px}
+  header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .logo{font:800 26px/1 system-ui;letter-spacing:.3px}.logo .s{color:#7fd0ff}
+  .brand{font:700 12px/1 system-ui;letter-spacing:2px;color:var(--dim);border-left:1px solid var(--line);padding-left:12px}
+  .brand .i{color:var(--r)}.brand .c{display:inline-block;width:11px;height:11px;background:var(--g);border-radius:3px;margin:0 1px;vertical-align:-1px}
+  h1{font-size:30px;margin:18px 0 6px;letter-spacing:-.5px}
+  .sub{color:var(--dim);margin:0 0 26px;font-size:17px}
+  .ver{display:inline-block;background:rgba(58,123,255,.18);color:#9cc0ff;font-weight:700;font-size:13px;padding:3px 11px;border-radius:999px;margin-left:8px;vertical-align:middle}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:0 0 30px}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+  .card .ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;background:rgba(58,123,255,.16);margin-bottom:14px}
+  .card h3{margin:0 0 4px;font-size:19px}
+  .card p{margin:0 0 16px;color:var(--dim);font-size:14px;flex:1}
+  .dl{display:block;text-align:center;text-decoration:none;color:#fff;font-weight:800;letter-spacing:.3px;background:linear-gradient(180deg,#2f8bff,#2060e6);border-radius:12px;padding:13px;box-shadow:0 6px 18px rgba(32,96,230,.35)}
+  .dl:active{transform:translateY(1px)}
+  .dl.green{background:linear-gradient(180deg,#24c46e,#12954b);box-shadow:0 6px 18px rgba(18,149,75,.35)}
+  .sz{display:block;text-align:center;color:var(--dim);font-size:12px;margin-top:8px}
+  .sec2{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:16px}
+  .sec2 h2{font-size:17px;margin:0 0 10px}
+  .sec2 ul{margin:0;padding-left:20px}.sec2 li{margin:5px 0;color:#d6e2f7}
+  .steps li{margin:8px 0}
+  code{background:#0a1c42;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+  .foot{color:var(--dim);font-size:12.5px;text-align:center;margin-top:30px;line-height:1.7}
+  .warn{color:#ffd27f}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="logo">Trade<span class="s">Sphere</span></span>
+    <span class="brand">POWERED BY CORP<span class="c"></span><span class="i">I</span>N · INVESTMENT &amp; SECURITIES</span>
+  </header>
+  <h1>Download TradeSphere <span class="ver" id="ver">v1.5</span></h1>
+  <p class="sub">Live NSE/BSE order-flow, technicals, options, hedging and a ₹5 crore paper-trading wallet — on your phone and PC.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="ic">🖥️</div>
+      <h3>Windows PC</h3>
+      <p>Full desktop app. Unzip and run <code>TradeSphere.exe</code> inside the <code>app</code> folder. No install needed.</p>
+      <a class="dl" id="dlPc" href="#">Download for Windows</a>
+      <span class="sz" id="szPc">.zip</span>
+    </div>
+    <div class="card">
+      <div class="ic">📱</div>
+      <h3>Android</h3>
+      <p>Install the APK. If Android warns about an unknown source, allow it for your browser, then open the file.</p>
+      <a class="dl green" id="dlApk" href="#">Download APK</a>
+      <span class="sz" id="szApk">.apk</span>
+    </div>
+    <div class="card">
+      <div class="ic">🌐</div>
+      <h3>Browser / server</h3>
+      <p>For running the live-data server on a PC and opening it in any browser (also shareable on your Wi-Fi).</p>
+      <a class="dl" id="dlWeb" href="#">Download package</a>
+      <span class="sz" id="szWeb">.zip</span>
+    </div>
+  </div>
+
+  <div class="sec2">
+    <h2>What's new in v1.5</h2>
+    <ul>
+      <li>₹5 crore paper-trading wallet — Buy/Sell equity &amp; options, ₹20/lot brokerage, live P&amp;L and portfolio</li>
+      <li>Buyers vs sellers depth on every stock, plus a top-50 order-book scanner</li>
+      <li>All options selling strategies + a hedging advisor (10–20 hedges with max P/L, win%, R:R)</li>
+      <li>Sort &amp; filter on every page · multi-timeframe charts · smoother, bolder UI</li>
+    </ul>
+  </div>
+
+  <div class="sec2">
+    <h2>Install notes</h2>
+    <ul>
+      <li><b>Windows:</b> Windows may show “Windows protected your PC”. Click <i>More info → Run anyway</i> (this happens for apps without a paid certificate).</li>
+      <li><b>Android:</b> you’ll be asked to allow installing from your browser the first time — that’s normal for apps outside the Play Store.</li>
+      <li>All versions need an internet connection for live NSE/BSE data.</li>
+    </ul>
+  </div>
+
+  <p class="foot">
+    TradeSphere is for information and education only and is not investment advice. Data is sourced from public NSE/BSE feeds and may be delayed.<br>
+    © Corpin Investment &amp; Securities.
+  </p>
+</div>
+
+<script>
+  // ====== SET THIS ONCE ======
+  // Your Supabase project URL (same one from the admin setup), e.g. https://abcdefgh.supabase.co
+  const SUPA_URL = "https://fjfdozobalvuixprhlbm.supabase.co";
+  // Bucket + file names you upload (see hosting steps). Change the version when you release a new build.
+  const BUCKET = "app", VER = "1.5";
+  const FILES = { pc: "TradeSphere-Desktop-1.5.zip", apk: "TradeSphere-1.5.apk", web: "TradeSphere.zip" };
+  // ===========================
+  const base = SUPA_URL.replace(/\/$/, "") + "/storage/v1/object/public/" + BUCKET + "/";
+  document.getElementById("ver").textContent = "v" + VER;
+  const set = (id, file) => { const a = document.getElementById(id); a.href = base + file; a.setAttribute("download", file); };
+  set("dlPc", FILES.pc); set("dlApk", FILES.apk); set("dlWeb", FILES.web);
+  if (SUPA_URL.includes("YOUR-PROJECT")) document.querySelectorAll(".dl").forEach(a => { a.textContent = "Set SUPA_URL first"; a.style.opacity = ".6"; a.removeAttribute("href"); });
+</script>
+</body>
+</html>
