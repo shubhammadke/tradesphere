@@ -69,12 +69,12 @@
   </div>
 
   <div class="sec2">
-    <h2>What's new in v1.5</h2>
+    <h2>What's new in v1.6</h2>
     <ul>
-      <li>₹5 crore paper-trading wallet — Buy/Sell equity &amp; options, ₹20/lot brokerage, live P&amp;L and portfolio</li>
-      <li>Buyers vs sellers depth on every stock, plus a top-50 order-book scanner</li>
-      <li>All options selling strategies + a hedging advisor (10–20 hedges with max P/L, win%, R:R)</li>
-      <li>Sort &amp; filter on every page · multi-timeframe charts · smoother, bolder UI</li>
+      <li>New <b>Profile</b>, <b>Trades</b> and <b>Options</b> sections — cleaner Groww/Zerodha-style layout</li>
+      <li>Tap any option strike (ITM/ATM/OTM) for full <b>buyers vs sellers depth</b>; hover for a quick split</li>
+      <li>₹5 crore paper-trading wallet · buyers/sellers on every stock + top-50 scanner</li>
+      <li>All selling strategies + hedging advisor · chart+Fibonacci buying zones · sort &amp; filter everywhere</li>
     </ul>
   </div>
 
@@ -95,17 +95,19 @@
 
 <script>
   // ====== SET THIS ONCE ======
-  // Your Supabase project URL (same one from the admin setup), e.g. https://abcdefgh.supabase.co
-  const SUPA_URL = "https://fjfdozobalvuixprhlbm.supabase.co";
-  // Bucket + file names you upload (see hosting steps). Change the version when you release a new build.
-  const BUCKET = "app", VER = "1.5";
-  const FILES = { pc: "TradeSphere-Desktop-1.5.zip", apk: "TradeSphere-1.5.apk", web: "TradeSphere.zip" };
+  const SUPA_URL = "https://fjfdozobalvuixprhlbm.supabase.co"; // Supabase project (holds the APK + browser zip)
+  const BUCKET = "app", VER = "1.6";
+  // Windows build is too big for Supabase free tier, so it lives on GitHub Releases:
+  const PC_URL  = "https://github.com/shubhammadke/tradesphere/releases/download/tradesphere/TradeSphere-Desktop-1.6.zip";
+  const APK_NAME = "TradeSphere-1.6.apk";   // in the Supabase "app" bucket
+  const WEB_NAME = "TradeSphere.zip";       // in the Supabase "app" bucket
   // ===========================
   const base = SUPA_URL.replace(/\/$/, "") + "/storage/v1/object/public/" + BUCKET + "/";
   document.getElementById("ver").textContent = "v" + VER;
-  const set = (id, file) => { const a = document.getElementById(id); a.href = base + file; a.setAttribute("download", file); };
-  set("dlPc", FILES.pc); set("dlApk", FILES.apk); set("dlWeb", FILES.web);
-  if (SUPA_URL.includes("YOUR-PROJECT")) document.querySelectorAll(".dl").forEach(a => { a.textContent = "Set SUPA_URL first"; a.style.opacity = ".6"; a.removeAttribute("href"); });
+  const setUrl = (id, url, name) => { const a = document.getElementById(id); a.href = url; a.setAttribute("download", name); };
+  setUrl("dlPc", PC_URL, "TradeSphere-Desktop-1.6.zip");
+  setUrl("dlApk", base + APK_NAME, APK_NAME);
+  setUrl("dlWeb", base + WEB_NAME, WEB_NAME);
 </script>
 </body>
 </html>
