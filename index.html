@@ -69,12 +69,105 @@
   </div>
 
   <div class="sec2">
-    <h2>What's new in v1.6</h2>
+    <h2>What's new in v5.4</h2>
     <ul>
-      <li>New <b>Profile</b>, <b>Trades</b> and <b>Options</b> sections — cleaner Groww/Zerodha-style layout</li>
-      <li>Tap any option strike (ITM/ATM/OTM) for full <b>buyers vs sellers depth</b>; hover for a quick split</li>
-      <li>₹5 crore paper-trading wallet · buyers/sellers on every stock + top-50 scanner</li>
-      <li>All selling strategies + hedging advisor · chart+Fibonacci buying zones · sort &amp; filter everywhere</li>
+      <li><b>Fixed index &amp; commodity cards</b> — the ⭐ moved to the top-right corner so names and prices are never clipped; cards size properly on PC and phone</li>
+      <li><b>Live MCX prices</b> — Gold, Silver, Crude, Natural Gas and USD-INR now pull <b>live international prices converted to MCX-equivalent</b> (gold corrected to ~₹1.2 lakh/10g); a <b>LIVE</b> tag shows when the live feed is connected</li>
+      <li><b>Top ticker removed</b> — everything now shows in the dashboard boxes (no more tiny clipped indices up top)</li>
+      <li><b>Proper watchlist panel</b> — no more blank gaps when you add a stock; the watchlist is a clean bordered window</li>
+    </ul>
+    <h2>Earlier — v5.3</h2>
+    <ul>
+      <li><b>Cleaner top bar</b> — only the indices (NIFTY, BankNifty, SENSEX, VIX) sit up top; <b>Gold, Silver, Crude, NatGas &amp; USD-INR now have their own cards</b> in the dashboard boxes</li>
+      <li><b>Bigger Top-3 call boxes</b> in the Flow rail (card style with larger Buy/Sell buttons)</li>
+      <li><b>Pages open at the top</b> now — switching tabs no longer leaves you scrolled down</li>
+      <li><b>Profile is tabbed</b> — Account · Live P&amp;L · Watchlist · Settings</li>
+      <li><b>TradePilot ▸ Top Volume</b> — the 50 most actively traded stocks by turnover</li>
+    </ul>
+    <h2>Earlier — v5.2</h2>
+    <ul>
+      <li><b>Flow screen right rail</b> — top-3 Buy &amp; top-3 Sell boxes (one-tap trade) plus a <b>Watchlist / Alerts</b> tab</li>
+      <li><b>Profile (top-right)</b> now shows your <b>live P&amp;L</b>, open AI positions and your full <b>watchlist</b> alongside wallet &amp; settings</li>
+      <li><b>Expanded top ticker</b> — NIFTY, BankNifty, SENSEX, India VIX, Gold, Silver, Crude, Natural Gas (MCX) and USD-INR</li>
+      <li><b>Revamped Open Calls</b> — Intraday / BTST / Short / Mid / Long now as clear horizon cards with a buy/sell summary</li>
+      <li><b>Refreshed Options UI</b> — cleaner control bar, segmented sub-tabs, highlighted trade cluster</li>
+      <li>Smoother transitions throughout</li>
+      <li><i>Note: Gold/Silver/Crude/NatGas and USD-INR are model values in the ticker — a live MCX/FX feed is needed for real-time commodity &amp; currency prices.</i></li>
+    </ul>
+    <h2>Earlier — v5.1</h2>
+    <ul>
+      <li><b>Expected close today</b> on every index (NIFTY etc.) — a model estimate from live <b>OI, PCR, Max Pain, ATM IV and the straddle-implied range</b>, with OI support/resistance walls and a plain-English read</li>
+      <li><b>Fixed:</b> Options ▸ Strategies showed "undefined" — now renders the option strategies correctly</li>
+      <li><b>Fixed:</b> Delivery Spikes was blank on the live feed — now always shows data</li>
+      <li><b>P&amp;L calendar</b> redesigned — net P&amp;L headline top-left plus a month calendar grid (per-day P&amp;L, trades &amp; accuracy) instead of boxes</li>
+      <li><b>Animated logo</b> and smooth page and card transitions throughout</li>
+      <li>"Calls &amp; technicals" renamed to <b>Open Calls</b></li>
+    </ul>
+    <h2>Earlier — v5.0</h2>
+    <ul>
+      <li><b>15 strategies, split Equity vs F&amp;O</b> — moved into TradePilot, each toggled ON/OFF; win-rate &amp; P&amp;L now also update from your <b>live AI trades</b></li>
+      <li><b>Intraday vs Delivery (IST-aware)</b> — AI takes <b>Intraday</b> trades until 2:45 PM, then <b>Delivery</b> (BTST / Short / Mid / Long) with that call's own target &amp; stop; each order is tagged and shows <b>why</b> it was taken and <b>which strategy/call</b> triggered it</li>
+      <li><b>Trailing stoploss</b> on every trade — ratchets up as profit grows to lock gains instead of giving them back; overnight/delivery keep a strict stop</li>
+      <li><b>Edit any open position</b> — change Target / Stoploss inline, or Sell at market. Delivery positions keep their levels and reopen next day</li>
+      <li><b>₹50,000 daily loss cap</b> — AI auto-stops for the day until you switch it back on; plus <b>Square-off all</b> and <b>Convert intraday→delivery</b></li>
+      <li><b>Brokerage accounting</b> — 0.05% intraday / 0.3% delivery each side, shown per trade and as a daily total (trades · charges · net profit)</li>
+      <li><b>P&amp;L calendar</b> — daily / weekly / monthly P&amp;L with accuracy, plus a <b>strategy leaderboard</b> that auto-disables losers; <b>Export CSV</b> tradebook</li>
+      <li><b>Order pad</b> defaults to a ₹1-lakh trade with live trade-value as you edit quantity; <b>Refresh button</b> + auto-refresh interval shown in the NSE-Connected pill</li>
+      <li><b>F&amp;O call banner</b> on the options chain (also in Signals &amp; Technicals) with Intraday/Carryforward tag; near-target / near-stop <b>alerts</b></li>
+      <li>Existing open positions carry over and pick up the new engine automatically</li>
+    </ul>
+    <h2>Earlier — v4.7</h2>
+    <ul>
+      <li><b>Fixed: bad-price "ghost" trades</b> — a garbled data tick (e.g. a ₹681 stock briefly showing ₹108) could trip a target/stop and book a fake profit. The app now rejects any tick more than ~35% off (beyond NSE circuit limits) and keeps the last good price, so a junk value can never trigger a trade</li>
+      <li><b>Auto-cleanup</b> — any fake trade already booked from a bad tick is detected and reversed on update, restoring your wallet</li>
+      <li><b>Trades update only when NSE is live</b> — AI trades, auto-exits and pending fills happen only while the market is actually <i>Open</i>; outside live hours positions are frozen at their last price</li>
+      <li><b>Live positions</b> — the Open tab now refreshes P&amp;L continuously while NSE is live</li>
+    </ul>
+    <h2>Earlier — v4.6</h2>
+    <ul>
+      <li><b>Smarter AI sizing</b> — every AI trade now invests a <b>minimum of ₹1 lakh</b> and scales the quantity up with confidence (up to ~₹2 lakh on the strongest setups)</li>
+      <li><b>Per-trade profit targets</b> — instead of one daily folio goal, each AI trade aims for <b>its own profit of at least 1%</b> (set to +1.5% so winners clear 1%). Winners are allowed to run and the target/stop auto-exits when hit</li>
+      <li><b>No repeat trades</b> — never a duplicate open position, and <b>at most 2 trades per company per day</b>. The AI keeps rotating through fresh stocks</li>
+      <li><b>Ideas from Strategies <i>and</i> Calls</b> — the AI now draws setups from both your backtested Strategies and the stock's own technical Calls; each card shows its source</li>
+      <li><b>Tap to trade</b> — tap any position, pending or executed order to open a trade pad with <b>market depth (volume)</b> and manual <b>Buy / Sell</b></li>
+      <li><b>Carries over updates</b> — your positions, watchlist and alerts now persist across app updates</li>
+      <li><i>Paper money only — targets are goals, not guarantees.</i></li>
+    </ul>
+    <h2>Earlier — v4.5</h2>
+    <ul>
+      <li><b>Fixed:</b> market-hours detection was wrong on phones set to IST — it showed "Market closed" even during 9:15 AM–3:30 PM. Now correct in every timezone; AI and manual orders work during market hours again</li>
+    </ul>
+    <h2>Earlier — v4.4</h2>
+    <ul>
+      <li><b>Realistic AI trading</b> — AI sizes each stock trade to a max of <b>₹1 lakh</b> (quantity = ₹1,00,000 ÷ price), never just 1 share</li>
+      <li><b>Market hours</b> — buying happens only <b>9:15 AM–3:30 PM, Mon–Fri</b>; outside that the app shows "Market closed — can't buy" (AI pauses, manual market orders blocked). Tip: a limit price away from LTP queues a pending order</li>
+    </ul>
+    <h2>Earlier — v4.3</h2>
+    <ul>
+      <li><b>⭐ Watchlist (up to 100)</b> — a star button on every stock card, index card, the stock page and the F&amp;O chain; tap to add/remove. Your Watchlist shows as a strip on Home — tap a chip to open it</li>
+      <li><b>Fixed:</b> the Weekly Outlook cards were overlapping — now a clean two-column layout</li>
+    </ul>
+    <h2>Earlier — v4.2</h2>
+    <ul>
+      <li><b>Fixed:</b> NIFTY / BankNifty prices were invisible in Light mode (white-on-white) — the header is now a proper light bar with dark, readable prices</li>
+      <li><b>📅 Weekly Time-Cycle Outlook</b> (TradePilot) — what's likely to happen this week for every index and stock (indexes first, then stocks), with a <b>Week 1 / Week 2</b> dropdown, projected close &amp; range, key levels and the reasons for each</li>
+    </ul>
+    <h2>Earlier — v4.1</h2>
+    <ul>
+      <li><b>🤖 AI trading (paper)</b> — the Trades page now has <b>Manual</b> and <b>AI</b> windows. AI shows "should I take this trade?" ideas you can Execute, or turn <b>Auto-trade ON</b> to let it trade and auto-exit hands-free, aiming for <b>+1%/day</b> (a goal, not a guarantee)</li>
+      <li><b>🧠 10 backtested strategies</b> (TradePilot → Strategies) with win-rate &amp; P&amp;L you can toggle on/off; active ones drive the Signals tab and AI trades, each with reasons</li>
+      <li><b>AI auto-exit</b> — closes at target/stop and books all trades when the daily goal is reached</li>
+      <li><i>Paper money only. Signals &amp; backtests are historical probabilities, not advice.</i></li>
+    </ul>
+    <h2>Earlier — v4.0</h2>
+    <ul>
+      <li><b>Refreshed tab-bar icons</b> and <b>"What is this?" plain-English explainers</b> on Market Pulse &amp; Stage Changes</li>
+      <li><b>⚡ Live Signals (TradePilot)</b> — intraday BUY/SELL calls for F&amp;O and equity on 5m / 15m / 1h, reading candlestick patterns (Doji, Hammer, Shooting Star, Engulfing…) at key levels with VWAP/EMA trend. Each shows entry, stop, targets, R:R and an <b>honest confidence score</b>. Works even when the market is closed (closing data)</li>
+      <li><b>Animated Order Flow Map</b> — order particles stream left→right by buy/sell pressure</li>
+      <li><b>Trades rebuilt</b> — Open (live P&amp;L) · Closed (booked P&amp;L) · Orders (pending + history)</li>
+      <li><b>Themes</b> — Dark = Neon Terminal, Light = Clarity; TradeSphere name top-left on mobile</li>
+      <li>From v3.7: reversal calendar + chart explainer; v3.6: Prediction Edge + Screener Edge</li>
+      <li><i>Signals are probabilities, not guarantees — for education, not investment advice.</i></li>
     </ul>
   </div>
 
@@ -96,16 +189,16 @@
 <script>
   // ====== SET THIS ONCE ======
   const SUPA_URL = "https://fjfdozobalvuixprhlbm.supabase.co"; // Supabase project (holds the APK + browser zip)
-  const BUCKET = "app", VER = "1.6";
+  const BUCKET = "app", VER = "5.4";
   // Windows build is too big for Supabase free tier, so it lives on GitHub Releases:
-  const PC_URL  = "https://github.com/shubhammadke/tradesphere/releases/download/tradesphere/TradeSphere-Desktop-1.6.zip";
-  const APK_NAME = "TradeSphere-1.6.apk";   // in the Supabase "app" bucket
+  const PC_URL  = "https://github.com/shubhammadke/tradesphere/releases/download/tradesphere/TradeSphere-Desktop-5.4.zip";
+  const APK_NAME = "TradeSphere-5.4.apk";   // in the Supabase "app" bucket
   const WEB_NAME = "TradeSphere.zip";       // in the Supabase "app" bucket
   // ===========================
   const base = SUPA_URL.replace(/\/$/, "") + "/storage/v1/object/public/" + BUCKET + "/";
   document.getElementById("ver").textContent = "v" + VER;
   const setUrl = (id, url, name) => { const a = document.getElementById(id); a.href = url; a.setAttribute("download", name); };
-  setUrl("dlPc", PC_URL, "TradeSphere-Desktop-1.6.zip");
+  setUrl("dlPc", PC_URL, "TradeSphere-Desktop-5.4.zip");
   setUrl("dlApk", base + APK_NAME, APK_NAME);
   setUrl("dlWeb", base + WEB_NAME, WEB_NAME);
 </script>
