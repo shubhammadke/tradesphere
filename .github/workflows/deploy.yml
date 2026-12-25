@@ -11,12 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          lfs: true
       - name: Read version
         id: ver
         run: echo "v=$(jq -r .version dist/version.json)" >> "$GITHUB_OUTPUT"
-      - name: Upload web zip, version.json and APK to Supabase Storage (bucket app)
+      - name: Upload web zip, version.json and APK to Supabase Storage (bucket app) — no CDN cache
         env:
           KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           BASE: https://fjfdozobalvuixprhlbm.supabase.co/storage/v1/object/app
@@ -25,7 +23,7 @@ jobs:
           up() {
             code=$(curl -sS -X POST "$BASE/$1" \
               -H "Authorization: Bearer $KEY" -H "apikey: $KEY" \
-              -H "x-upsert: true" -H "Content-Type: $2" \
+              -H "x-upsert: true" -H "cache-control: no-cache, max-age=0" -H "Content-Type: $2" \
               --data-binary "@dist/$1" -o /tmp/r.json -w "%{http_code}")
             echo "$1 -> HTTP $code"; cat /tmp/r.json; echo
             [ "$code" -lt 400 ] || { echo "upload failed for $1"; exit 1; }
@@ -33,6 +31,10 @@ jobs:
           up TradeSphere.zip application/zip
           up version.json application/json
           up TradeSphere.apk application/vnd.android.package-archive
+      - name: Verify Supabase has the new version
+        run: |
+          PUB="https://fjfdozobalvuixprhlbm.supabase.co/storage/v1/object/public/app/version.json?cb=$(date +%s)"
+          echo "public version.json now says:"; curl -sS "$PUB"; echo
       - name: Publish desktop zip + APK to the 'tradesphere' GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
