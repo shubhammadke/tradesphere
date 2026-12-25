@@ -1,0 +1,40 @@
+name: Deploy TradeSphere
+on:
+  push:
+    branches: [main]
+    paths: ['dist/**']
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read version
+        id: ver
+        run: echo "v=$(jq -r .version dist/version.json)" >> "$GITHUB_OUTPUT"
+      - name: Upload web zip, version.json and APK to Supabase Storage (bucket app)
+        env:
+          KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          BASE: https://fjfdozobalvuixprhlbm.supabase.co/storage/v1/object/app
+        run: |
+          set -e
+          up() {
+            code=$(curl -sS -X POST "$BASE/$1" \
+              -H "Authorization: Bearer $KEY" -H "apikey: $KEY" \
+              -H "x-upsert: true" -H "Content-Type: $2" \
+              --data-binary "@dist/$1" -o /tmp/r.json -w "%{http_code}")
+            echo "$1 -> HTTP $code"; cat /tmp/r.json; echo
+            [ "$code" -lt 400 ] || { echo "upload failed for $1"; exit 1; }
+          }
+          up TradeSphere.zip application/zip
+          up version.json application/json
+          up TradeSphere.apk application/vnd.android.package-archive
+      - name: Publish desktop zip + APK to the 'tradesphere' GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload tradesphere dist/TradeSphere-Desktop.zip dist/TradeSphere.apk --clobber -R "${{ github.repository }}"
+          gh release edit tradesphere -R "${{ github.repository }}" \
+            --notes "TradeSphere v${{ steps.ver.outputs.v }} — auto-deployed $(date -u +'%Y-%m-%d %H:%M UTC')"
