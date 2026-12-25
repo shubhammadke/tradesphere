@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          lfs: true
       - name: Read version
         id: ver
         run: echo "v=$(jq -r .version dist/version.json)" >> "$GITHUB_OUTPUT"
@@ -35,6 +37,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload tradesphere dist/TradeSphere-Desktop.zip dist/TradeSphere.apk --clobber -R "${{ github.repository }}"
+          FILES="dist/TradeSphere.apk"
+          [ -f dist/TradeSphere-Desktop.zip ] && FILES="$FILES dist/TradeSphere-Desktop.zip"
+          gh release upload tradesphere $FILES --clobber -R "${{ github.repository }}"
           gh release edit tradesphere -R "${{ github.repository }}" \
             --notes "TradeSphere v${{ steps.ver.outputs.v }} — auto-deployed $(date -u +'%Y-%m-%d %H:%M UTC')"
